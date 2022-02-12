@@ -34,3 +34,14 @@ export default function DetailPage (props: DetailPageProps) {
 }
 
 ```
+
+3. Thứ tự ưu tiên
+```
+VD:
+có 3 trang 
+  post/create.tsx
+  post/[id].tsx
+=>
+post/create => post/create.tsx    : Chính xác
+post/1      => post/[id].tsx      : Match router
+```
