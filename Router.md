@@ -1,8 +1,36 @@
 1. Cấu trúc
 Next js chia router theo thư mục. 
+
+```
 --pages
     |--post
-       |--[...otherPrams]   : trang động, nhận params tùy ý
-       |--[id].tsx          : trang pages/post/1 ( params ) hoặc pages/post/1?name="first" ( query params )
+       |--[...lstIds]       : trang động, nhận params là 1 mảng
+       |                      VD: pages/post/1/2/3     => {lstIds: [1,2,3]}
+       |
+       |--[id].tsx          : trang pages/post/1 ( params )
+       |                      pages/post/1?name="first" ( query params )
+       |
        |--create.tsx        : trang pages/post/create
        |--index.tsx         : trang default khi và pages/post
+```
+2. Show params
+```
+import { useRouter } from 'next/router';
+import * as React from 'react';
+
+export interface DetailPageProps {
+}
+
+export default function DetailPage (props: DetailPageProps) {
+
+  const route = useRouter();
+
+  console.log(route.query)
+  return (
+    <div>
+      {JSON.stringify(route.query)}
+    </div>
+  );
+}
+
+```
